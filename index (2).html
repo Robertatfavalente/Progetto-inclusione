@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Progetto Inclusione — TFA Sostegno</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf7f2;
+      --warm-white: #fffdf9;
+      --ink: #1a1714;
+      --sage: #6b8f71;
+      --terracotta: #c4714a;
+      --gold: #c9a84c;
+      --muted: #8a847c;
+      --light-sage: #edf3ee;
+      --light-terra: #faf0ea;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    .hero-left {
+      background: var(--ink);
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: var(--sage);
+      opacity: .12;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      bottom: 60px; left: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      opacity: .10;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 100px;
+      color: rgba(255,255,255,.7);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,.65);
+      font-weight: 300;
+      font-size: 1rem;
+      max-width: 380px;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 28px;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .btn-primary:hover { background: #d4b05a; transform: translateY(-2px); }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+    .hero-right {
+      background: var(--light-sage);
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--sage);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hero-quote {
+      background: var(--light-terra);
+      border-left: 3px solid var(--terracotta);
+      padding: 20px 24px;
+      border-radius: 0 12px 12px 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(250,247,242,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      transform: translateY(-100%);
+      transition: transform .4s ease;
+    }
+
+    nav.visible { transform: translateY(0); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .84rem;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 60px; }
+
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 60px;
+      font-size: 1rem;
+    }
+
+    /* ── CONTESTO ── */
+    #contesto {
+      background: var(--warm-white);
+    }
+
+    .contesto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .info-card {
+      border-radius: 20px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card.sage { background: var(--light-sage); }
+    .info-card.terra { background: var(--light-terra); }
+    .info-card.dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .info-card.gold { background: #fef9ec; }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .sage .card-icon { background: rgba(107,143,113,.2); }
+    .terra .card-icon { background: rgba(196,113,74,.15); }
+    .dark .card-icon { background: rgba(255,255,255,.12); }
+    .gold .card-icon { background: rgba(201,168,76,.2); }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .dark .card-title { color: #fff; }
+
+    .card-body {
+      font-size: .9rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .dark .card-body { color: rgba(255,255,255,.65); }
+
+
+
+    /* ── PROGETTO ── */
+    #progetto {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    #progetto .section-label { color: var(--gold); }
+    #progetto .section-title { color: #fff; }
+    #progetto .section-intro { color: rgba(255,255,255,.55); }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--sage), var(--terracotta));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -46px; top: 6px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: var(--ink);
+    }
+
+    .week-label {
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .week-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .week-text {
+      font-size: .9rem;
+      color: rgba(255,255,255,.55);
+      max-width: 560px;
+    }
+
+    .method-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 48px;
+    }
+
+    .chip {
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: .82rem;
+      font-weight: 500;
+    }
+
+    .chip-sage { background: rgba(107,143,113,.2); color: #a8ccae; }
+    .chip-terra { background: rgba(196,113,74,.2); color: #e09d7a; }
+    .chip-gold { background: rgba(201,168,76,.2); color: #d4b860; }
+    .chip-purple { background: rgba(139,123,199,.2); color: #b4a8e0; }
+
+    /* ── RISULTATI ── */
+    #risultati {
+      background: var(--light-sage);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .result-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.05);
+      transition: transform .25s;
+    }
+
+    .result-card:hover { transform: translateY(-4px); }
+
+    .result-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .result-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .result-text {
+      font-size: .86rem;
+      color: var(--muted);
+    }
+
+    .reflection-box {
+      background: var(--ink);
+      border-radius: 24px;
+      padding: 48px;
+      color: #fff;
+    }
+
+    .reflection-box .section-label { color: var(--gold); }
+
+    .reflection-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .reflection-text {
+      color: rgba(255,255,255,.65);
+      font-size: .94rem;
+      max-width: 680px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 60px;
+      color: rgba(255,255,255,.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .82rem;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.2rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .contesto-grid { grid-template-columns: 1fr; }
+      .profile-wrap { grid-template-columns: 1fr; }
+      .profile-card { position: static; }
+      .results-grid { grid-template-columns: 1fr; }
+      section { padding: 72px 28px; }
+      nav { padding: 16px 24px; }
+      .hero-left { padding: 80px 28px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="nav-logo">Didattica Inclusiva</div>
+    <ul class="nav-links">
+      <li><a href="#contesto">Contesto</a></li>
+      <li><a href="#progetto">Il Progetto</a></li>
+      <li><a href="#risultati">Risultati</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="badge">TFA Sostegno — Tirocinio</span>
+      <h1 class="hero-title">
+        Costruire un'<em>associazione</em><br>per imparare insieme
+      </h1>
+      <p class="hero-desc">
+        Un progetto di didattica inclusiva che trasforma la simulazione giuridica in strumento di crescita relazionale, autostima e cooperazione.
+      </p>
+      <div class="hero-cta">
+        <a href="#progetto" class="btn btn-primary">Scopri il progetto</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Settimane di intervento</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">17</div>
+          <div class="stat-label">Studenti coinvolti</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">9h</div>
+          <div class="stat-label">Sostegno settimanale</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">ICF</div>
+          <div class="stat-label">Modello di riferimento</div>
+        </div>
+      </div>
+      <div class="hero-quote">
+        "La scuola promuove l'interazione, l'integrazione e l'inclusione come cantiere aperto."
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTESTO -->
+  <section id="contesto">
+    <div class="section-label">Il Territorio</div>
+    <h2 class="section-title">L'istituto nel Parco Nazionale del Pollino</h2>
+    <p class="section-intro">
+      L'istituto si inserisce in un territorio di grande valore naturale e culturale, con sfide socio-economiche specifiche che la scuola affronta come agente di sviluppo locale.
+    </p>
+    <div class="contesto-grid">
+      <div class="info-card sage fade-in">
+        <div class="card-icon">🌿</div>
+        <div class="card-title">Contesto naturale e culturale</div>
+        <div class="card-body">L'istituto comprende due plessi inseriti nel Parco Nazionale del Pollino, un'area con geositi patrimonio Unesco, vocazione turistica e agricola. Un contesto ricco di potenziale, ma con collegamenti stradali come unica infrastruttura.</div>
+      </div>
+      <div class="info-card terra fade-in">
+        <div class="card-icon">🏫</div>
+        <div class="card-title">Strutture e tecnologie</div>
+        <div class="card-body">Gli edifici sono in buone condizioni, con plessi recentemente ristrutturati. Ogni aula è dotata di LIM grazie ai fondi FESR; la scuola dispone di laboratori, palestre e spazi esterni. Il team digitale è attivo grazie al PNSD.</div>
+      </div>
+      <div class="info-card dark fade-in">
+        <div class="card-icon">👥</div>
+        <div class="card-title">Contesto socio-economico</div>
+        <div class="card-body">Il profilo degli studenti riflette un territorio con livelli medi, con presenza di disabilità, disturbi evolutivi e situazioni di cittadinanza non italiana. La scuola si pone come risorsa chiave contro lo spopolamento giovanile.</div>
+      </div>
+      <div class="info-card gold fade-in">
+        <div class="card-icon">📋</div>
+        <div class="card-title">Barriere e facilitatori</div>
+        <div class="card-body">Il DVR evidenzia un abbattimento parziale delle barriere architettoniche. I punti di forza sono il clima scolastico inclusivo, le tecnologie disponibili e il team docenti motivato. Le distanze geografiche rappresentano il principale vincolo.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGETTO -->
+  <section id="progetto">
+    <div class="section-label">L'Intervento Didattico</div>
+    <h2 class="section-title">Simulare un'associazione: un compito di realtà</h2>
+    <p class="section-intro">
+      Tre settimane durante le ore di Diritto ed Educazione Civica. L'intera classe protagonista. F. nel ruolo di segretario e responsabile delle informazioni.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="week-label">Settimana 1</div>
+        <div class="week-title">Brainstorming e fondamenti giuridici</div>
+        <div class="week-text">
+          Tramite Mentimeter e LIM, la classe esplora i concetti di diritto, dovere e associazione. Domande stimolo: "Cosa significa avere un diritto?" e "Perché le persone si organizzano?". F. viene inserito in un gruppo collaborativo con ruolo definito e prevedibile.
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="week-label">Settimana 2</div>
+        <div class="week-title">Progettazione dell'associazione</div>
+        <div class="week-text">
+          Ogni gruppo sceglie nome, scopo, regole, diritti e doveri dei membri e ruoli. Una scheda strutturata guida il processo passo dopo passo. F. organizza e verifica le informazioni raccolte, contribuendo alla stesura dello statuto semplificato.
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="week-label">Settimana 3</div>
+        <div class="week-title">Presentazioni e circle time</div>
+        <div class="week-text">
+          Ogni gruppo presenta il proprio lavoro (ppt, Canva o Google Site). Segue un circle time guidato dai docenti: riflessione collettiva su collaborazione, rispetto delle regole e importanza del contributo di ciascuno.
+        </div>
+      </div>
+    </div>
+
+    <div class="method-chips">
+      <span class="chip chip-sage">🤝 Cooperative Learning</span>
+      <span class="chip chip-terra">🛠️ Learning by Doing</span>
+      <span class="chip chip-gold">🔬 Didattica Laboratoriale</span>
+      <span class="chip chip-purple">👤 Peer Tutoring</span>
+      <span class="chip chip-sage">⭕ Circle Time</span>
+      <span class="chip chip-terra">🎯 Token Economy</span>
+    </div>
+  </section>
+
+  <!-- RISULTATI -->
+  <section id="risultati">
+    <div class="section-label">Esiti e Riflessioni</div>
+    <h2 class="section-title">Cosa ha cambiato questo progetto</h2>
+    <p class="section-intro">
+      Al termine delle tre settimane, i risultati osservati confermano l'efficacia delle metodologie attive e cooperative nell'inclusione.
+    </p>
+
+    <div class="results-grid">
+      <div class="result-card fade-in">
+        <div class="result-icon">🙋</div>
+        <div class="result-title">Partecipazione attiva</div>
+        <div class="result-text">F. ha contribuito progressivamente al lavoro di gruppo, assumendo con responsabilità il ruolo di segretario e mantenendo l'attenzione grazie alle consegne strutturate e alle fasi ben definite.</div>
+      </div>
+      <div class="result-card fade-in">
+        <div class="result-icon">🤲</div>
+        <div class="result-title">Miglioramento relazionale</div>
+        <div class="result-text">Ha collaborato con i compagni, partecipato alle discussioni e contribuito alla definizione delle regole dell'associazione — sviluppando un senso concreto di responsabilità condivisa.</div>
+      </div>
+      <div class="result-card fade-in">
+        <div class="result-icon">⭐</div>
+        <div class="result-title">Autostima rafforzata</div>
+        <div class="result-text">Il riconoscimento del contributo da parte dei compagni e dell'insegnante ha generato un rafforzamento emotivo-motivazionale significativo, con maggiore senso di adeguatezza.</div>
+      </div>
+    </div>
+
+    <div class="reflection-box fade-in">
+      <div class="section-label">Riflessione critica</div>
+      <div class="reflection-title">Riferimenti teorici alla base del progetto</div>
+      <div class="reflection-text">
+        L'intervento si fonda sul pensiero di <strong style="color:#fff">Vygotskij</strong> — l'apprendimento come processo sociale e la zona di sviluppo prossimale — di <strong style="color:#fff">Bruner</strong> — il docente come facilitatore che predispone situazioni esplorative — e di <strong style="color:#fff">Dewey</strong> — il valore dell'apprendimento esperienziale in cui teoria e pratica si intrecciano. La valutazione, basata sulla griglia di Rita Centra, ha permesso di rilevare tanto il prodotto quanto il processo, con attenzione specifica ai progressi di F. rispetto agli obiettivi del PEI.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-brand">Didattica Inclusiva</div>
+      <div style="margin-top:8px">Tesi TFA Sostegno · Parte Seconda · Parco Nazionale del Pollino</div>
+    </div>
+    <div>Metodologie attive per l'inclusione scolastica</div>
+  </footer>
+
+  <script>
+    // Show nav on scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('visible', window.scrollY > 80);
+    });
+
+    // Fade-in on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    faders.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
